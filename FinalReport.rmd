@@ -17,7 +17,7 @@ triUmp <-read.csv(file="triUmpsal.csv",header=TRUE)
 
 A new drug called triUmpsal is being tested in a clinical trial to see if it can prevent AIDS. In a trial like this, some people get the drug and others get a placebo, and researchers compare how many in each group get sick. The data comes from tested clinical trials.
 
-The question: among women, does triUmpsal appear to prevent AIDS better than the placebo? 
+The question: among women, does triUmpsal appear to have an effect on whether women get aids?
 
 $H_0$ Among women, getting AIDS is not related to which treatment they received. The drug group's rate of AIDS does not differ from the placebo group's.
 
@@ -49,7 +49,7 @@ barchartGC(~treatment + infected,data=females, type="percent")
 
 ```
 
-Our results show that in the treatment group, there are slightly more women with aids than in the placebo group. And that in the placebo group, there are more women without aids than in the treatment group.
+Our results show that in the drug group, there are slightly more women with AIDS than in the placebo group. And that in the placebo group, there are more women without AIDS than in the treatment group.
 
 <!--Graphical results here.  Make sure to show your code.  Provide appropriate labels for axes, giving units if possible, and provide a good title for the graph, too.  Use the graphical results to describe the patterns if any that exist in the data as focused toward the research question. Bottom line is to explain the features of the graph that are relevant to conforming or departing to what is expected by your null hypothesis !-->
 
@@ -61,7 +61,7 @@ rowPerc(table1)
 colPerc(table1)
 ```
 
-in the drug group, 3.69% of women have aids and 96.31 don't. In the placebo group, 2.42% of women have aids whereas 97.58% don't. The bottom chart shows that of all women who have aids, 58.82% went to the drug group and the other 41.18% went to the placebo group. And of all the women that didn't have aids, 48.06% went to the treatment group and the other 51.94% went to the placebo group.
+In the drug group, 3.69% of women have aids and 96.31 don't. In the placebo group, 2.42% of women have aids whereas 97.58% don't. The bottom chart shows that of all women who have AIDS, 58.82% came from the drug group and the other 41.18% came from the placebo group. And of all the women that didn't have AIDS, 48.06% were from the treatment group and the other 51.94% were from the placebo group.
 
 <!--Numerical results go here. Use the numerical results to describe the patterns if any that exist in the data as focused toward the research question!-->
 
@@ -72,11 +72,21 @@ chisq.test(table1)
 chisqtestGC(table1)
 fisher.test(table1)
 ```
-We reject the null hypothesis since our p value is far below 1. This is a statistically significant finding. Using the Fischer's test, we can see that someone in the treatment group is around 1.5 times more likely to have aids than someone in the placebo. Therefore, among women, getting AIDS is related to which treatment they received. The drug group's rate of AIDS differs from the placebo group's.
+We reject the null hypothesis since our p value is far below 1. This is a statistically significant finding. Using the Fisher's test, we can see that someone in the treatment group is around 1.5 times more likely to have AIDS than someone in the placebo. Therefore, among women, getting AIDS is related to which treatment they received. The drug group's rate of AIDS differs from the placebo group's.
 
 <!--State hypothesis clearly.  Make sure your discussion of the inferential test covers all the aspects that the test output produces, such as test statistic, p-value etc.  Make a decision about the null hypothesis, explain the assumptions on which the selected test/procedure was based, and why the chosen procedure satisfys the assumptions and is appropriate to answer the research question!-->
 
 
 # Discussion and Conclusion
+
+To answer the question, among women, does triUmpsal appear to have an effect on whether women get AIDS?
+
+Yes, there seems to be a relationship present. We used Fisher's test to reject the null hypothesis since our p-value is 0.00006596, well below 0.05. So among women, getting AIDS is related to which treatment they received. The drug group's rate of AIDS differs from the placebo group's.
+
+Fisher's test also revealed that the odds of having AIDS were 1.5 times higher in the drug group compared to the placebo group.
+
+Our graphs support this. There is a higher percentage of women in the drug group with AIDS than in the placebo group. Our numerical results also show this, about 58.82% of the women who have AIDS are in the drug group.
+
+TriUmpsal seems to do worse than the placebo, since women in the drug group are more likely to have AIDS. Because this was a clinical trial, if women were randomly assigned to groups, the drug is the likely cause of the difference. The difference is statistically significant but modest in size (3.69% vs. 2.42%).
 
 <!--Discussion and conclusion here.  If you found a relationship be sure to consider whether the relationship occurs because one of the variavbles causes the other, or whether they perhasps are related for some other reason.  Watch the chapter 6 videos from the GeorgeTown videos collection.!-->
